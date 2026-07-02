@@ -2,9 +2,11 @@ package com.adonis.logistic_marketplace.controllers;
 
 
 import com.adonis.logistic_marketplace.Commun.Response;
-import com.adonis.logistic_marketplace.dtos.*;
+import com.adonis.logistic_marketplace.dtos.LoginUserRequestDTO;
+import com.adonis.logistic_marketplace.dtos.RegisterCompanyRequestDTO;
+import com.adonis.logistic_marketplace.dtos.RegisterTransporterRequestDTO;
+import com.adonis.logistic_marketplace.dtos.RegisterUserRequestDTO;
 import com.adonis.logistic_marketplace.services.CompanyService;
-import com.adonis.logistic_marketplace.services.TransportCompanyService;
 import com.adonis.logistic_marketplace.services.TransporterService;
 import com.adonis.logistic_marketplace.services.UserService;
 import jakarta.validation.Valid;
@@ -21,15 +23,17 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
     private final UserService userService;
     private  final CompanyService companyService;
-    private  final TransportCompanyService transportCompanyService;
     private  final TransporterService transporterService;
 
+    // ------------------------------------------------------------------------------------------ //
 
     @PostMapping("/login")
     public ResponseEntity<Response> loginUser(
             @Valid @RequestBody LoginUserRequestDTO loginRequest    )
     {        return ResponseEntity.ok(userService.loginUser(loginRequest));
     }
+
+    // ------------------------------------------------------------------------------------------ //
 
     @PostMapping("/register")
     public ResponseEntity<Response> registerUser(
@@ -39,6 +43,8 @@ public class AuthController {
         return ResponseEntity.ok(userService.registerUser(requestDTO));
     }
 
+    // ------------------------------------------------------------------------------------------ //
+
     @PostMapping("/register/company")
     public ResponseEntity<Response> registerCompany(
             @Valid @RequestBody RegisterCompanyRequestDTO requestDTO
@@ -46,15 +52,7 @@ public class AuthController {
         return ResponseEntity.ok(companyService.registerCompany(requestDTO));
     }
 
-
-    @PostMapping("/register/transport-company")
-    public ResponseEntity<Response> registerTransportCompany(
-            @Valid @RequestBody RegisterTransportCompanyRequestDTO requestDTO
-    ){
-        return ResponseEntity.ok(transportCompanyService.registerCompany(requestDTO));
-    }
-
-
+    // ------------------------------------------------------------------------------------------ //
 
     @PostMapping("/register/transporter")
     public ResponseEntity<Response> registerTransporter(

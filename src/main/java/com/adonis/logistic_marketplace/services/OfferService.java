@@ -84,5 +84,47 @@ public class OfferService {
     }
 
 
+    public Response closeOffer( UUID offerId) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        HashMap<String , String> credentials = (HashMap<String, String>) authentication.getCredentials();
+        System.out.println("Credentials=> "+ credentials.toString());
+        UUID companyId = UUID.fromString(
+                credentials.get("profileId")
+        );
 
+
+        Offer offerToClose = offerRepository.findById(offerId).orElseThrow(()-> new NotFoundException("Offer not found"));
+        System.out.println("Company Id->   "+companyId.toString());
+        Company company = companyRepository.findById(offerToClose.getCompany().getId()).orElseThrow(()-> new NotFoundException("company not found") );
+        System.out.println("Company Id->   "+company.getId());
+
+
+
+        if (!offerToClose.getCompany().getId().equals(companyId)){
+            return Response.builder()
+                    .status(403)
+                    .message("You cannot close an offer you didn't created")
+                    .build();
+        }
+
+        if (offerToClose.getStatus().equals(OfferStatus.ACTIVE)){
+            offerToClose.setStatus(OfferStatus.CLOSED);
+            offerRepository.save(offerToClose);
+            return Response.builder()
+                    .status(200)
+                    .message("Offer closed successfully")
+                    .offer(dtosMapper.offerToDtoMap(offerToClose))
+                    .build();
+        }else {
+            return Response.builder()
+                    .status(400)
+                    .message("Offer already closed")
+                    .build();
+
+        }
+
+
+
+
+    }
 }

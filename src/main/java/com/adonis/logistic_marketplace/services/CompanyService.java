@@ -25,7 +25,6 @@ public class CompanyService {
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
-        System.out.println(authentication.toString());
         String phone = authentication.getName();
 
 

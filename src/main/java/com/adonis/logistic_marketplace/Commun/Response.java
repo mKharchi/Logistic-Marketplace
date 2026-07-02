@@ -1,5 +1,6 @@
 package com.adonis.logistic_marketplace.Commun;
 
+import com.adonis.logistic_marketplace.dtos.BidDTO;
 import com.adonis.logistic_marketplace.dtos.OfferDTO;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Builder;
@@ -25,5 +26,5 @@ public class Response {
     private List<OfferDTO> closedOffers = new ArrayList<>();
     private OfferDTO offer;
     private List<OfferDTO> offers = new ArrayList<>();
-
+    private List<BidDTO> bids = new ArrayList<>();
 }

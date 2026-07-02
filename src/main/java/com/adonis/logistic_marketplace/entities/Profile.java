@@ -22,4 +22,6 @@ public abstract class Profile {
     @OneToOne(optional = false)
     @JoinColumn(name = "user_id" , referencedColumnName = "user_id", nullable = false)
     private User user;
+
+
 }

@@ -7,6 +7,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Data
@@ -33,4 +35,10 @@ public class Offer {
     @ManyToOne // Defines the 1:N relationship from the perspective of Offer
     @JoinColumn(name = "company_id", nullable = false) // Creates the foreign key column
     private Company company;
+
+
+    @OneToMany(mappedBy = "offer", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<Bid> bids = new ArrayList<>();
+
+
 }
